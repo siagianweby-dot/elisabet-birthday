@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ... (Bagian CSS tetap sama seperti kode kamu) ... -->
+    <style>
+        /* Tetapkan CSS yang kamu punya tadi di sini */
+        /* (Saya singkat agar tidak terlalu panjang, tapi gunakan CSS milikmu) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #f8e1f4, #e0c3f7, #c2e6ff); background-size: 400% 400%; animation: gradientBackground 15s ease infinite; min-height: 100vh; overflow-x: hidden; position: relative; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 10; opacity: 0; transform: translateY(20px); animation: fadeIn 3s forwards 0.5s; }
+        header { text-align: center; margin-bottom: 40px; position: relative; }
+        h1 { font-size: 2.5rem; color: #6a4c93; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+        .letter-container { background: rgba(255, 255, 255, 0.7); border-radius: 20px; padding: 30px; box-shadow: 0 0 20px rgba(106, 76, 147, 0.3); margin-bottom: 40px; position: relative; overflow: hidden; }
+        .letter { font-size: 1.2rem; line-height: 1.6; color: #333; position: relative; z-index: 2; min-height: 200px; }
+        .back-button { display: inline-block; margin-top: 20px; padding: 10px 20px; background: rgba(255, 255, 255, 0.7); border: 2px solid #6a4c93; color: #6a4c93; border-radius: 30px; text-decoration: none; font-weight: bold; transition: all 0.3s ease; }
+        .back-button:hover { background: #6a4c93; color: white; }
+        .music-controls { position: fixed; bottom: 20px; right: 20px; z-index: 100; background: rgba(255, 255, 255, 0.7); border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(106, 76, 147, 0.3); cursor: pointer; transition: all 0.3s ease; }
+        .floating-element { position: absolute; pointer-events: none; opacity: 0.7; z-index: 1; animation-name: float; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes gradientBackground { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-20px) rotate(5deg); } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Untuk Elisabet tercintaa ❤️</h1>
+        </header>
+
+        <div class="letter-container">
+            <div class="letter" id="typed-text"></div>
+        </div>
+
+        <div class="navigation">
+            <a href="javascript:history.back()" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Birthday Cake
+            </a>
+        </div>
+    </div>
+
+    <!-- Music Controls -->
+    <div class="music-controls" id="music-toggle">
+        <i class="fas fa-volume-mute" id="music-icon"></i>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="background-music" loop>
+        <!-- Ganti 'cahaya.mp3' dengan nama file lagu yang kamu punya di folder yang sama -->
+        <source src="cahaya.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in animation
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = 1;
+            }, 500);
+
+            const letterContent = `Teruntuk Elisabet Louise Widiana, wanita indah yang selalu menjadi alasanku semangat untuk menjalani kehidupan kampus ini.\n\nToday i want to remind you that i am grateful to have you in my life. Never forget that you are one of the best thing that ever happened to me, and you are and will always be my favourite person in the world. From our little chit chat about Oprec Timpro at mcd to our late night conversation with WhatsApp video call, you've filled my life with so much joy and laughter. You make every day brighter just by being you.\n\nYou are beautiful, you are precious, you are worth it, and you are enough. I hope you never forget i am here for you. i just want you to know how much you truly mean to me. you're not just someone i care about, you're someone i carry with me in every thought, every quiet moment, and every hope for the future.\n\nMungkin aku bukan orang yang sering ngucapin kata-kata indah buat kamu, tapi aku mau kamu tahu that i love you and for me you matter more than you know.\n\nAku mau berterimakasih kepada papa, mama, mba angel, dimas, hana, kak icha, dan seluruh orang-orang yang berkontribusi selama 22 tahun ini yang selalu berada di samping kamu dan menjadikan kamu sesosok Elisabet Louise Widiana yang bersamaku saat ini. Mungkin aku baru menjadi 4,5% bagian dari keseluruhan perjalananmu selama ini, tapi bagiku, kamu sangat memberikan peran besar dikehidupanku, dan aku janji aku akan menjadi manusia yang memberikan peran besar di kehidupanmu, untuk besok, tahun depan, dan selamanya (kalau kamu izinin mwehehe).\n\nMay you always be healthy, may your bed cover always be cool and cozy, may dust never bring you bumps or irritation anymore, may tuku store opened nearby wherever you live, may cimol bojot aa always be there whenever you want, may memo long last forever, and may Daniel Caesar release a new song that you will play on repeat.\n\nKalau kata orang jangan mati sebelum ke Banda Neira, kalau kata aku jangan mati sebelum ke Balige. Jadi, i hope u let me always be by your side, cause as u said before, i also want to experience everything with u, i want the late night drive after strolling around Jakarta (i hope its not raining next time) or the late night drive away from teraskota or graha, i want to always order 2 paket feast c at mie gacoan, bakpao telor asin at winglok, 2 cikuro at bxc, cimol bojot aa whereever that is. I want to be your emergency call everytime u need a ride, be your number one person everytime you want to experience new things, and my shoulder will always be yours, whenever your world falls apart.\n\ni hope this new age bring you more wisdom, more reason to laugh for, more hair to grow wkwkw (walau menurut gue lu ga botak), more more more strength so u dont have to worry everytime u want to pray (walau aku bakal selalu ada di sampingmu dan gabakal buat kamu khawatir akan pingsan-pingsan itu lagi), and more happiness coming your way every single day.\n\nHappy Birthday Elisabet Louise Widiana.\nI love you, always.`;
+            
+            new Typed('#typed-text', {
+                strings: [letterContent],
+                typeSpeed: 35,
+                showCursor: true,
+                cursorChar: '|'
+            });
+
+            // Music controls logic
+            const musicToggle = document.getElementById('music-toggle');
+            const musicIcon = document.getElementById('music-icon');
+            const backgroundMusic = document.getElementById('background-music');
+            let isMusicPlaying = false;
+
+            musicToggle.addEventListener('click', function() {
+                if (isMusicPlaying) {
+                    backgroundMusic.pause();
+                    musicIcon.classList.remove('fa-volume-up');
+                    musicIcon.classList.add('fa-volume-mute');
+                } else {
+                    backgroundMusic.play().catch(e => console.log('Audio play error:', e));
+                    musicIcon.classList.remove('fa-volume-mute');
+                    musicIcon.classList.add('fa-volume-up');
+                }
+                isMusicPlaying = !isMusicPlaying;
+            });
+
+            // Floating elements (Hati & Bintang)
+            const floatingElements = [
+                { type: 'heart', color: '#ff6b8a', size: '20px' },
+                { type: 'heart', color: '#f48fb1', size: '30px' },
+                { type: 'star', color: '#ffd54f', size: '25px' },
+                { type: 'star', color: '#ffecb3', size: '15px' },
+                { type: 'teddy', emoji: '🧸', size: '30px' },
+                { type: 'sparkle', emoji: '✨', size: '25px' }
+            ];
+
+            floatingElements.forEach((element) => {
+                const div = document.createElement('div');
+                div.classList.add('floating-element');
+                if (element.emoji) {
+                    div.textContent = element.emoji;
+                    div.style.fontSize = element.size;
+                } else {
+                    div.innerHTML = `<i class="fas fa-${element.type}"></i>`;
+                    div.style.color = element.color;
+                    div.style.fontSize = element.size;
+                }
+                div.style.left = Math.random() * 90 + 'vw';
+                div.style.top = Math.random() * 90 + 'vh';
+                div.style.animationDuration = (5 + Math.random() * 10) + 's';
+                document.body.appendChild(div);
+            });
+        });
+    </script>
+</body>
+</html>

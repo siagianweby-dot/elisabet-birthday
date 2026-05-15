@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Lane - Birthday Memories</title>
+    <!-- Font Awesome untuk Icon Musik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ffcee6 0%, #ffd6f1 50%, #e4f9ff 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Style Tombol Musik Pojok Kanan Bawah */
+      .music-controls {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: white;
+        border: 2px solid #ff4e91;
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 78, 145, 0.3);
+        transition: all 0.3s ease;
+      }
+      .music-controls:hover { transform: scale(1.1); }
+      .music-controls i { color: #ff4e91; font-size: 20px; }
+
+      .confetti {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #ffd1f9;
+        top: -20px;
+        opacity: 0;
+      }
+
+      .scrapbook-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff9eda' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.7;
+        z-index: -1;
+      }
+
+      .memory-lane-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .header h1 {
+        font-size: 3.5rem;
+        color: #ff4e91;
+        margin-bottom: 1rem;
+        font-family: "Pacifico", cursive;
+        text-shadow: 3px 3px 0px rgba(255, 165, 213, 0.5);
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: #8858a3;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+        background: rgba(255, 255, 255, 0.5);
+        padding: 1rem;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+      }
+
+      .gallery-container {
+        position: relative;
+        margin: 2rem 0;
+      }
+
+      .slideshow-controls {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeIn 1s forwards 1s;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        margin: 0 0.5rem;
+        background: linear-gradient(45deg, #ff6ec4, #7873f5);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(255, 110, 196, 0.5);
+      }
+
+      .btn:hover {
+        background: linear-gradient(45deg, #7873f5, #ff6ec4);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 6px 20px rgba(255, 110, 196, 0.7);
+      }
+
+      .gallery {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #ff6ec4 #ffcee6;
+      }
+
+      .gallery::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .gallery::-webkit-scrollbar-track {
+        background: #ffcee6;
+        border-radius: 10px;
+      }
+
+      .gallery::-webkit-scrollbar-thumb {
+        background: #ff6ec4;
+        border-radius: 10px;
+      }
+
+      .memory-card {
+        flex: 0 0 auto;
+        width: 300px;
+        height: 400px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        transform: translateY(50px) rotate(var(--rotate, 0deg));
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 8px solid white;
+      }
+
+      .memory-card.visible {
+        transform: translateY(0) rotate(var(--rotate, 0deg));
+        opacity: 1;
+      }
+
+      .memory-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .memory-caption {
+        position: absolute;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 105, 180, 0.85);
+        color: white;
+        padding: 1.2rem;
+        transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        font-size: 1.1rem;
+        text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+      }
+
+      .memory-card:hover .memory-caption {
+        bottom: 0;
+      }
+
+      .card-tape {
+        position: absolute;
+        width: 100px;
+        height: 35px;
+        background: rgba(255, 255, 255, 0.8);
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%) rotate(var(--rotate, 2deg));
+        z-index: 2;
+      }
+
+      .card-sticker {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        z-index: 3;
+        bottom: 10px;
+        right: 10px;
+        animation: bounce 2s infinite;
+      }
+
+      .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 3rem;
+      }
+
+      #nextButton {
+        background: linear-gradient(45deg, #ff4e91, #ff9a8b);
+        animation: pulse 2s infinite;
+      }
+
+      .sticker {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        z-index: 5;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .balloon {
+        position: fixed;
+        width: 60px;
+        height: 70px;
+        background: radial-gradient(circle at 30% 30%, #ff7eb9, #ff1493);
+        border-radius: 50%;
+        animation: floatUp 15s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes floatUp {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(5deg); }
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: scale(1) rotate(15deg); }
+        50% { transform: scale(1.2) rotate(20deg); }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      @keyframes floatDown {
+        0% { transform: translateY(-10px) rotate(0); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+      }
+
+      @media (max-width: 768px) {
+        .header h1 { font-size: 2.5rem; }
+        .memory-card { width: 250px; height: 330px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scrapbook-bg"></div>
+    <div class="confetti" id="confetti-container"></div>
+
+    <!-- Balloons -->
+    <div class="balloon" style="left: 10%; animation-duration: 18s"></div>
+    <div class="balloon" style="left: 20%; animation-duration: 15s; animation-delay: 2s"></div>
+    <div class="balloon" style="left: 70%; animation-duration: 20s; animation-delay: 5s"></div>
+    <div class="balloon" style="left: 85%; animation-duration: 17s; animation-delay: 1s"></div>
+    <div class="balloon" style="left: 40%; animation-duration: 22s; animation-delay: 7s"></div>
+
+    <!-- Stickers -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ff6ec4' /%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' text-anchor='middle' fill='white'%3E✨%3C/text%3E%3C/svg%3E" class="sticker" style="top:10%; left:5%;" />
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23a485ff' /%3E%3Ctext x='50' y='65' font-family='Arial' font-size='40' text-anchor='middle' fill='white'%3E♥%3C/text%3E%3C/svg%3E" class="sticker" style="bottom:15%; right:5%;" />
+
+    <div class="memory-lane-container">
+      <div class="header">
+        <h1>Our Photos and Memory</h1>
+        <p>A journey through the beautiful moments we've shared together. ✨💖</p>
+      </div>
+
+      <div class="slideshow-controls">
+        <button id="startSlideshow" class="btn"><span>▶ Start Slideshow</span></button>
+        <button id="pauseSlideshow" class="btn" style="display: none"><span>⏸ Pause Slideshow</span></button>
+      </div>
+
+      <div class="gallery-container">
+        <div class="gallery" id="memoryGallery">
+          <!-- Cards akan diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <button id="backButton" class="btn"><span>← Back to Welcome</span></button>
+        <button id="nextButton" class="btn"><span>✨ Next Surprise! ✨</span></button>
+      </div>
+    </div>
+
+    <!-- Tombol Musik -->
+    <div class="music-controls" id="music-toggle">
+        <i class="fas fa-music" id="music-icon"></i>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="background-music" loop>
+        <source src="jatuh-suka.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      // --- DAFTAR MEMORY DENGAN TEKS LENGKAP KAMU ---
+      const memories = [
+        { image: "1.jpg", caption: "Foto pertama kita hahaha 😂, walau kamu pernah bilang gasuka foto ini tapi ini favorit aku kamuu cantikk banget di sini aku sukaa mwehehe!", rotationAngle: -2, emoji: "🌊" },
+        { image: "2.jpeg", caption: "Photobox pertama waktu kamu ulang tahunn, kamuu cantik bangett di sini next time kita foto di sini lagi yaaa", rotationAngle: 3, emoji: "🌅" },
+        { image: "3.jpg", caption: "MCD Binplaz kebanggaan kita semuaa, coba tebak ini waktu abis ngapainn? kita harus berterima kasih kepada mcd binplaz karena menjadi saksi bisu first date kita bub", rotationAngle: -1, emoji: "🚗" },
+        { image: "4.jpg", caption: "Nah ini selfie waktu di Goodfellas, dulu kita rajin banget sok2an belajar bareng padahal aslinya gua cuman pengen bermesraan dengan anda, mana dulu pernah lanjut nonton lagi wkwkw", rotationAngle: 2, emoji: "🍕" },
+        { image: "5.jpg", caption: "shotout to tim protokoler PKN STAN, keputusan terbaik aku selama di PKN STAN adalah mengiyakan ajakan bg rafi untuk jadi ketua timpro dan milih kamu jadi wakilku, hal terbaik yang aku dapat jadi ketua tuh bukan pengalamannya, tapi dapat seseorang yang merubah seluruh perspektifku tentang kehidupan kampus", rotationAngle: -3, emoji: "🏕️" },
+        { image: "6.jpg", caption: "Photobox kedua kita, lucuu aje sii, tapi lain kalii nyari tempat yang bagusan dikit yee pasti kamu suka ini foto, kamu di sini cantikk banget soalnyaaa", rotationAngle: 1, emoji: "🎵" },
+        { image: "7.jpg", caption: "Sweetbox, salah satu tempat ajaib nan mantap, lihatlah bentukan kita bub, beginilan perawakan kita waktu maksa nonton malem-malem, dah ngantuk, cape, tapi worth it mwahahaha", rotationAngle: -2, emoji: "🏰" },
+        { image: "8.jpg", caption: "kamu inget ga waktu kita nonton barca bareng di camp nou? gainget ya? iyasi wajar soalnya itu ingatan aku dari 10 tahun ke depan, makanya lu kalau mau ke spanyol stay sama gua ya", rotationAngle: 2, emoji: "🏖️" },
+        { image: "2.jpeg", caption: "You've always been there for me through thick and thin. I'm so grateful having you in my life. ❤️", rotationAngle: -1, emoji: "💕" },
+        { image: "3.jpg", caption: "Happy Birthday to my favourite person in the whole world! Here's to many more adventures together!", rotationAngle: 3, emoji: "🎂" }
+      ];
+
+      function createConfetti() {
+        const container = document.getElementById("confetti-container");
+        const colors = ["#ff6ec4", "#a485ff", "#ff4e91", "#c175ff", "#75c6ff"];
+        for (let i = 0; i < 50; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animation = `floatDown ${Math.random() * 3 + 3}s ease-in ${Math.random() * 5}s infinite`;
+          piece.style.opacity = Math.random();
+          container.appendChild(piece);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        createConfetti();
+        const gallery = document.getElementById("memoryGallery");
+        
+        // Generate Cards
+        memories.forEach((memory, index) => {
+          const card = document.createElement("div");
+          card.className = "memory-card";
+          card.style.setProperty("--rotate", `${memory.rotationAngle}deg`);
+          card.innerHTML = `
+            <div class="card-tape" style="--rotate: ${memory.rotationAngle * 2}deg"></div>
+            <img class="memory-img" src="${memory.image}">
+            <div class="memory-caption">${memory.caption}</div>
+            <div class="card-sticker">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#ff6ec4" /><text x="50" y="65" font-size="40" text-anchor="middle" fill="white">${memory.emoji}</text></svg>
+            </div>
+          `;
+          gallery.appendChild(card);
+          setTimeout(() => card.classList.add("visible"), 500 + index * 150);
+        });
+
+        // Slideshow Logic
+        const startSlideshowBtn = document.getElementById("startSlideshow");
+        const pauseSlideshowBtn = document.getElementById("pauseSlideshow");
+        let slideshowInterval;
+        let currentSlide = 0;
+
+        function startSlideshow() {
+          startSlideshowBtn.style.display = "none";
+          pauseSlideshowBtn.style.display = "flex";
+          playMusic(); 
+          slideshowInterval = setInterval(() => {
+            currentSlide = (currentSlide + 1) % memories.length;
+            const cards = gallery.querySelectorAll(".memory-card");
+            gallery.scrollTo({
+              left: cards[currentSlide].offsetLeft - gallery.offsetWidth / 2 + cards[currentSlide].offsetWidth / 2,
+              behavior: "smooth",
+            });
+          }, 3000);
+        }
+
+        function pauseSlideshow() {
+          pauseSlideshowBtn.style.display = "none";
+          startSlideshowBtn.style.display = "flex";
+          clearInterval(slideshowInterval);
+        }
+
+        startSlideshowBtn.addEventListener("click", startSlideshow);
+        pauseSlideshowBtn.addEventListener("click", pauseSlideshow);
+
+        // --- MUSIC LOGIC ---
+        const bgMusic = document.getElementById('background-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function playMusic() {
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicIcon.classList.replace('fa-music', 'fa-volume-up');
+                }).catch(e => console.log("Menunggu klik..."));
+            }
+        }
+
+        document.addEventListener('click', playMusic, { once: true });
+
+        musicToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.classList.replace('fa-volume-up', 'fa-music');
+            } else {
+                bgMusic.play();
+                musicIcon.classList.replace('fa-music', 'fa-volume-up');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Navigation
+        document.getElementById("backButton").addEventListener("click", () => window.location.href = "index.html");
+        document.getElementById("nextButton").addEventListener("click", () => window.location.href = "cake.html");
+      });
+    </script>
+  </body>
+</html>
